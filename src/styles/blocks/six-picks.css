@@ -1,0 +1,267 @@
+/**
+ * BEM: six-picks, six-slot, six-card
+ */
+
+.six-picks {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-5);
+	padding-bottom: var(--space-16);
+}
+
+.six-picks__crumb {
+	margin: 0 0 var(--space-2);
+	font-size: var(--font-size-sm);
+}
+
+.six-picks__title {
+	margin: 0 0 var(--space-2);
+}
+
+.six-picks__meta {
+	margin: 0;
+	font-size: var(--font-size-sm);
+	color: var(--color-text-muted);
+}
+
+.six-picks__banner {
+	margin: 0;
+	padding: var(--space-3) var(--space-4);
+	border-radius: var(--radius-md);
+	font-size: var(--font-size-sm);
+	background: var(--color-info-soft);
+	color: var(--color-info);
+}
+
+.six-picks__banner--ok {
+	background: var(--color-success-soft);
+	color: var(--color-success-strong);
+}
+
+.six-picks__banner--err {
+	background: var(--color-danger-soft);
+	color: var(--color-danger-strong);
+}
+
+.six-picks__form {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
+}
+
+.six-picks__grid {
+	display: grid;
+	gap: var(--space-4);
+	grid-template-columns: 1fr;
+}
+
+@media (min-width: 48rem) {
+	.six-picks__grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+.six-slot {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+	padding: var(--space-4);
+	background: var(--color-surface);
+	border: 2px solid var(--color-border);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-sm);
+}
+
+.six-slot__header {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: var(--space-2);
+}
+
+.six-slot__title {
+	margin: 0;
+	font-size: var(--font-size-md);
+}
+
+.six-slot__count {
+	margin: 0;
+	font-size: var(--font-size-xs);
+	color: var(--color-text-subtle);
+}
+
+.six-slot__list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	max-height: 22rem;
+	overflow: auto;
+}
+
+.six-slot__team {
+	display: grid;
+	grid-template-columns: auto auto 1fr;
+	align-items: center;
+	gap: var(--space-2);
+	width: 100%;
+	min-height: var(--size-touch-min);
+	padding: var(--space-2) var(--space-3);
+	border: 2px solid var(--color-border);
+	border-radius: var(--radius-md);
+	background: var(--color-bg-elevated);
+	text-align: left;
+	cursor: pointer;
+	transition:
+		border-color var(--duration-fast) var(--easing-standard),
+		background-color var(--duration-fast) var(--easing-standard);
+}
+
+.six-slot__team:disabled {
+	cursor: default;
+	opacity: 0.95;
+}
+
+.six-slot__team:not(:disabled):hover {
+	border-color: var(--color-border-strong);
+	background: var(--color-surface-hover);
+}
+
+.six-slot__team--selected {
+	border-color: var(--color-primary);
+	background: var(--color-brand-50);
+	box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+.six-slot__team--taken {
+	opacity: 0.45;
+}
+
+.six-slot__logo {
+	width: 32px;
+	height: 32px;
+	object-fit: contain;
+}
+
+.six-slot__abbr {
+	font-weight: var(--font-weight-semibold);
+	min-width: 2.5rem;
+}
+
+.six-slot__name {
+	font-size: var(--font-size-sm);
+	color: var(--color-text-muted);
+}
+
+.six-picks__bar {
+	position: sticky;
+	bottom: 0;
+	z-index: var(--z-sticky);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-3);
+	padding: var(--space-3) var(--space-4);
+	margin: 0 calc(-1 * var(--space-4));
+	background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+	border-top: 1px solid var(--color-border);
+	backdrop-filter: blur(8px);
+}
+
+.six-picks__hint {
+	margin: 0;
+	font-size: var(--font-size-sm);
+	color: var(--color-text-muted);
+	flex: 1;
+	min-width: 12rem;
+}
+
+.six-picks__section-title {
+	margin: 0 0 var(--space-3);
+	font-size: var(--font-size-lg);
+}
+
+.six-card-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+}
+
+.six-card {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: var(--space-2) var(--space-4);
+	padding: var(--space-3) var(--space-4);
+	background: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-md);
+}
+
+.six-card--you {
+	border-color: var(--color-primary);
+	background: var(--color-brand-50);
+}
+
+.six-card__name {
+	margin: 0;
+	font-weight: var(--font-weight-semibold);
+}
+
+.six-card__you {
+	margin-left: var(--space-2);
+	font-size: var(--font-size-xs);
+	font-weight: var(--font-weight-semibold);
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: var(--color-primary);
+}
+
+.six-card__teams {
+	margin: 0;
+	font-family: var(--font-family-mono);
+	font-size: var(--font-size-sm);
+	color: var(--color-text-muted);
+}
+
+.six-picks__deadline {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+	padding: var(--space-4);
+	background: var(--color-bg-muted);
+	border-radius: var(--radius-lg);
+}
+
+.six-picks__deadline-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-3);
+}
+
+.six-picks__deadline-label {
+	font-size: var(--font-size-sm);
+	font-weight: var(--font-weight-medium);
+}
+
+.six-picks__deadline-input {
+	min-height: var(--size-touch-min);
+	padding: var(--space-2) var(--space-3);
+	border: 1px solid var(--color-border-strong);
+	border-radius: var(--radius-md);
+	background: var(--color-surface);
+	font: inherit;
+}
+
+.six-picks__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+}

@@ -46,4 +46,29 @@ describe('memory auth + pools', () => {
 		expect(pools).toHaveLength(1);
 		expect(pools[0].name).toBe('Sam’s League');
 	});
+
+	it('persists sixPicks on the pool record', async () => {
+		const { user } = await memoryDb.register({
+			email: 'six@example.com',
+			password: 'secret1',
+			name: 'Six'
+		});
+		const req = await memoryDb.createPoolRequest({
+			user,
+			name: 'Six League',
+			seasonYear: 2026
+		});
+		const { pool } = await memoryDb.resolvePoolRequest(req.id, 'approved');
+		expect(pool?.sixPicks).toEqual([]);
+
+		const saved = await memoryDb.savePool({
+			...pool!,
+			sixPicks: [{ userId: user.id, teamIds: ['12', '21', '2', '6', '20', '19'] }],
+			sixPicksDeadline: '2026-09-07T17:00:00.000Z'
+		});
+		expect(saved.sixPicks).toEqual([
+			{ userId: user.id, teamIds: ['12', '21', '2', '6', '20', '19'] }
+		]);
+		expect((await memoryDb.getPool(pool!.id))?.sixPicksDeadline).toBe('2026-09-07T17:00:00.000Z');
+	});
 });

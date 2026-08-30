@@ -18,12 +18,15 @@
 		<div class="pool-home__invite">
 			<span class="pool-home__invite-label">Invite code</span>
 			<code class="pool-home__invite-code">{data.pool.inviteCode}</code>
-			<a class="btn btn--ghost btn--sm" href={`/pools/join?code=${data.pool.inviteCode}`}>Share join link</a>
+			<a class="btn btn--ghost btn--sm" href={`/pools/join?code=${data.pool.inviteCode}`}
+				>Share join link</a
+			>
 		</div>
 	{/if}
 
 	<div class="pool-home__actions">
 		<a class="btn btn--primary" href={data.pickemHref}>Make picks</a>
+		<a class="btn btn--secondary" href={data.sixPicksHref}>Six Picks</a>
 		<a class="btn btn--secondary" href={data.standingsHref}>Standings</a>
 		<a class="btn btn--secondary" href="/schedule">NFL schedule</a>
 		{#if data.myRole === 'admin'}
