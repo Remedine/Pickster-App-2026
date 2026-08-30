@@ -193,6 +193,7 @@
 					value={toDatetimeLocalValue(data.pool.sixPicksDeadline)}
 				/>
 				<button class="btn btn--secondary" type="submit">Save deadline</button>
+				<button class="btn btn--secondary" type="submit" formaction="?/lockNow"> Lock now </button>
 			</div>
 		</form>
 	{/if}

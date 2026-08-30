@@ -6,6 +6,7 @@ import {
 	classifyTeamTier,
 	isSixPicksLocked,
 	mergeSixPicks,
+	parseDeadlineInput,
 	sixPickSlots,
 	validateSixPickTeamIds
 } from './six-picks';
@@ -52,6 +53,30 @@ describe('sixPickSlots', () => {
 			'bad-AFC',
 			'bad-NFC'
 		]);
+	});
+});
+
+describe('parseDeadlineInput', () => {
+	it('clears an empty value', () => {
+		expect(parseDeadlineInput('')).toBeNull();
+		expect(parseDeadlineInput('   ')).toBeNull();
+	});
+
+	it('accepts datetime-local and ISO', () => {
+		const local = parseDeadlineInput('2026-08-29T12:00');
+		expect(local).not.toBe('invalid');
+		expect(local).toMatch(/^\d{4}-\d{2}-\d{2}T/);
+		expect(parseDeadlineInput('2026-09-07T17:00:00.000Z')).toBe('2026-09-07T17:00:00.000Z');
+	});
+
+	it('accepts a US-style datetime-local fallback', () => {
+		const parsed = parseDeadlineInput('08/29/2026T12:00');
+		expect(parsed).not.toBe('invalid');
+		expect(parsed).not.toBeNull();
+	});
+
+	it('rejects garbage', () => {
+		expect(parseDeadlineInput('next tuesday')).toBe('invalid');
 	});
 });
 

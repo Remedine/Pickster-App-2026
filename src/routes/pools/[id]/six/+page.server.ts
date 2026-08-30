@@ -3,6 +3,7 @@ import { NFL_TEAMS, nflTeamById, nflTeamLogoUrl } from '$lib/domain/nfl-teams';
 import {
 	classifyPriorYearBuckets,
 	isSixPicksLocked,
+	parseDeadlineInput,
 	selectionForUser,
 	sixPickSlots,
 	type SixPickSlot
@@ -161,17 +162,28 @@ export const actions: Actions = {
 		}
 
 		const form = await request.formData();
-		const raw = String(form.get('deadline') ?? '').trim();
-		let sixPicksDeadline: string | null = null;
-		if (raw) {
-			const ms = Date.parse(raw);
-			if (Number.isNaN(ms)) {
-				return fail(400, { error: 'Deadline must be a valid date' });
-			}
-			sixPicksDeadline = new Date(ms).toISOString();
+		const parsed = parseDeadlineInput(String(form.get('deadline') ?? ''));
+		if (parsed === 'invalid') {
+			return fail(400, { error: 'Deadline must be a valid date' });
 		}
 
-		await db.savePool({ ...pool, sixPicksDeadline });
+		await db.savePool({ ...pool, sixPicksDeadline: parsed });
+		return { deadlineSaved: true };
+	},
+
+	lockNow: async ({ locals, params }) => {
+		if (!locals.user) redirect(303, '/login');
+
+		const pool = await db.getPool(params.id);
+		if (!pool) return fail(404, { error: 'Pool not found' });
+
+		const members = await db.listMembers(pool.id);
+		const me = members.find((m) => m.userId === locals.user!.id);
+		if (me?.role !== 'admin' && !locals.user.siteAdmin) {
+			return fail(403, { error: 'Only a pool admin can set the deadline' });
+		}
+
+		await db.savePool({ ...pool, sixPicksDeadline: new Date().toISOString() });
 		return { deadlineSaved: true };
 	}
 };

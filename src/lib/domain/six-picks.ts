@@ -58,6 +58,33 @@ export function sixPickSlots(rules: RulePack): SixPickSlot[] {
 	return slots;
 }
 
+/**
+ * Parse a deadline from `<input type="datetime-local">` or an ISO string.
+ * Empty → null (clear). Unparseable → 'invalid'.
+ */
+export function parseDeadlineInput(raw: string): string | null | 'invalid' {
+	const trimmed = raw.trim();
+	if (!trimmed) return null;
+
+	const isoTry = Date.parse(trimmed);
+	if (!Number.isNaN(isoTry)) return new Date(isoTry).toISOString();
+
+	// US-style date + T/space time, e.g. 08/29/2026T12:00
+	const us = /^(\d{1,2})\/(\d{1,2})\/(\d{4})[T\s](\d{1,2}):(\d{2})(?::(\d{2}))?$/.exec(trimmed);
+	if (us) {
+		const month = Number(us[1]);
+		const day = Number(us[2]);
+		const year = Number(us[3]);
+		const hour = Number(us[4]);
+		const minute = Number(us[5]);
+		const second = Number(us[6] ?? '0');
+		const d = new Date(year, month - 1, day, hour, minute, second);
+		if (!Number.isNaN(d.getTime())) return d.toISOString();
+	}
+
+	return 'invalid';
+}
+
 export function isSixPicksLocked(
 	deadline: string | null | undefined,
 	now: Date = new Date()
