@@ -1,0 +1,162 @@
+{
+	"season": { "type": 2, "year": 2025 },
+	"week": { "number": 1 },
+	"leagues": [
+		{
+			"calendar": [
+				{
+					"label": "Regular Season",
+					"value": "2",
+					"entries": [
+						{
+							"label": "Week 1",
+							"value": "1",
+							"startDate": "2025-09-09T07:00Z",
+							"endDate": "2025-09-16T06:59Z"
+						},
+						{
+							"label": "Week 2",
+							"value": "2",
+							"startDate": "2025-09-16T07:00Z",
+							"endDate": "2025-09-23T06:59Z"
+						}
+					]
+				}
+			]
+		}
+	],
+	"events": [
+		{
+			"id": "401772510",
+			"date": "2025-09-05T00:20Z",
+			"name": "Dallas Cowboys at Philadelphia Eagles",
+			"shortName": "DAL @ PHI",
+			"season": { "year": 2025, "type": 2 },
+			"week": { "number": 1 },
+			"competitions": [
+				{
+					"id": "401772510",
+					"date": "2025-09-05T00:20Z",
+					"competitors": [
+						{
+							"id": "21",
+							"homeAway": "home",
+							"winner": true,
+							"score": "24",
+							"team": {
+								"id": "21",
+								"abbreviation": "PHI",
+								"displayName": "Philadelphia Eagles",
+								"shortDisplayName": "Eagles"
+							}
+						},
+						{
+							"id": "6",
+							"homeAway": "away",
+							"winner": false,
+							"score": "20",
+							"team": {
+								"id": "6",
+								"abbreviation": "DAL",
+								"displayName": "Dallas Cowboys",
+								"shortDisplayName": "Cowboys"
+							}
+						}
+					]
+				}
+			],
+			"status": {
+				"type": {
+					"id": "3",
+					"name": "STATUS_FINAL",
+					"state": "post",
+					"completed": true
+				}
+			}
+		},
+		{
+			"id": "401772999",
+			"date": "2025-09-07T17:00Z",
+			"name": "Tie Example at Home Team",
+			"shortName": "AWY @ HOM",
+			"season": { "year": 2025, "type": 2 },
+			"week": { "number": 1 },
+			"competitions": [
+				{
+					"date": "2025-09-07T17:00Z",
+					"competitors": [
+						{
+							"id": "12",
+							"homeAway": "home",
+							"winner": false,
+							"score": "20",
+							"team": {
+								"id": "12",
+								"abbreviation": "KC",
+								"displayName": "Kansas City Chiefs"
+							}
+						},
+						{
+							"id": "2",
+							"homeAway": "away",
+							"winner": false,
+							"score": "20",
+							"team": {
+								"id": "2",
+								"abbreviation": "BUF",
+								"displayName": "Buffalo Bills"
+							}
+						}
+					]
+				}
+			],
+			"status": {
+				"type": {
+					"name": "STATUS_FINAL",
+					"state": "post",
+					"completed": true
+				}
+			}
+		},
+		{
+			"id": "401772000",
+			"date": "2025-09-08T00:20Z",
+			"name": "Upcoming Away at Home",
+			"shortName": "SEA @ DEN",
+			"season": { "year": 2025, "type": 2 },
+			"week": { "number": 1 },
+			"competitions": [
+				{
+					"date": "2025-09-08T00:20Z",
+					"competitors": [
+						{
+							"id": "7",
+							"homeAway": "home",
+							"team": {
+								"id": "7",
+								"abbreviation": "DEN",
+								"displayName": "Denver Broncos"
+							}
+						},
+						{
+							"id": "26",
+							"homeAway": "away",
+							"team": {
+								"id": "26",
+								"abbreviation": "SEA",
+								"displayName": "Seattle Seahawks"
+							}
+						}
+					]
+				}
+			],
+			"status": {
+				"type": {
+					"name": "STATUS_SCHEDULED",
+					"state": "pre",
+					"completed": false
+				}
+			}
+		}
+	]
+}

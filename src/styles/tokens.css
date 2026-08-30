@@ -1,0 +1,154 @@
+/**
+ * Pickster design tokens
+ * Use semantic names in components; change palettes here only.
+ */
+
+:root {
+	/* ——— Color: brand ——— */
+	--color-brand-50: #eef6ff;
+	--color-brand-100: #d9ebff;
+	--color-brand-200: #bcd8ff;
+	--color-brand-300: #8ebfff;
+	--color-brand-400: #599bff;
+	--color-brand-500: #3376ff;
+	--color-brand-600: #1b55f5;
+	--color-brand-700: #1441e1;
+	--color-brand-800: #1736b6;
+	--color-brand-900: #19328f;
+	--color-brand-950: #142057;
+
+	/* ——— Color: neutral ——— */
+	--color-neutral-0: #ffffff;
+	--color-neutral-50: #f7f8fa;
+	--color-neutral-100: #eef0f4;
+	--color-neutral-200: #d9dde5;
+	--color-neutral-300: #b8c0cd;
+	--color-neutral-400: #8b95a8;
+	--color-neutral-500: #6b7589;
+	--color-neutral-600: #555d6e;
+	--color-neutral-700: #454b59;
+	--color-neutral-800: #3a3f4a;
+	--color-neutral-900: #333740;
+	--color-neutral-950: #1f2229;
+
+	/* ——— Color: semantic status ——— */
+	--color-success-soft: #e8f7ee;
+	--color-success: #1a7f3c;
+	--color-success-strong: #0f5c2a;
+	--color-danger-soft: #fdecec;
+	--color-danger: #c62828;
+	--color-danger-strong: #8e1b1b;
+	--color-warning-soft: #fff6e5;
+	--color-warning: #b86e00;
+	--color-warning-strong: #8a5200;
+	--color-info-soft: #e8f2fc;
+	--color-info: #1565c0;
+
+	/* ——— Semantic surfaces & text ——— */
+	--color-bg: var(--color-neutral-50);
+	--color-bg-elevated: var(--color-neutral-0);
+	--color-bg-muted: var(--color-neutral-100);
+	--color-bg-inverse: var(--color-neutral-950);
+	--color-surface: var(--color-neutral-0);
+	--color-surface-hover: var(--color-neutral-50);
+	--color-border: var(--color-neutral-200);
+	--color-border-strong: var(--color-neutral-300);
+	--color-text: var(--color-neutral-950);
+	--color-text-muted: var(--color-neutral-600);
+	--color-text-subtle: var(--color-neutral-500);
+	--color-text-inverse: var(--color-neutral-0);
+	--color-text-link: var(--color-brand-700);
+	--color-focus-ring: var(--color-brand-500);
+	--color-primary: var(--color-brand-600);
+	--color-primary-hover: var(--color-brand-700);
+	--color-primary-text: var(--color-neutral-0);
+
+	/* Pick outcomes */
+	--color-pick-correct-bg: var(--color-success-soft);
+	--color-pick-correct-border: var(--color-success);
+	--color-pick-wrong-bg: var(--color-danger-soft);
+	--color-pick-wrong-border: var(--color-danger);
+	--color-pick-locked-bg: var(--color-neutral-100);
+	--color-pick-open-border: var(--color-brand-400);
+
+	/* ——— Typography ——— */
+	--font-family-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+		sans-serif;
+	--font-family-mono: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, monospace;
+
+	--font-size-xs: 0.75rem; /* 12 */
+	--font-size-sm: 0.875rem; /* 14 */
+	--font-size-md: 1rem; /* 16 */
+	--font-size-lg: 1.125rem; /* 18 */
+	--font-size-xl: 1.25rem; /* 20 */
+	--font-size-2xl: 1.5rem; /* 24 */
+	--font-size-3xl: 1.875rem; /* 30 */
+
+	--font-weight-regular: 400;
+	--font-weight-medium: 500;
+	--font-weight-semibold: 600;
+	--font-weight-bold: 700;
+
+	--line-height-tight: 1.25;
+	--line-height-snug: 1.375;
+	--line-height-normal: 1.5;
+	--line-height-relaxed: 1.625;
+
+	/* ——— Spacing (4px scale) ——— */
+	--space-0: 0;
+	--space-1: 0.25rem; /* 4 */
+	--space-2: 0.5rem; /* 8 */
+	--space-3: 0.75rem; /* 12 */
+	--space-4: 1rem; /* 16 */
+	--space-5: 1.25rem; /* 20 */
+	--space-6: 1.5rem; /* 24 */
+	--space-8: 2rem; /* 32 */
+	--space-10: 2.5rem; /* 40 */
+	--space-12: 3rem; /* 48 */
+	--space-16: 4rem; /* 64 */
+
+	/* ——— Layout ——— */
+	--size-container-sm: 28rem;
+	--size-container-md: 40rem;
+	--size-container-lg: 64rem;
+	--size-container-xl: 80rem;
+	--size-header-height: 3.5rem;
+	--size-touch-min: 2.75rem; /* ~44px mobile targets */
+
+	/* ——— Radius ——— */
+	--radius-sm: 0.25rem;
+	--radius-md: 0.5rem;
+	--radius-lg: 0.75rem;
+	--radius-xl: 1rem;
+	--radius-full: 9999px;
+
+	/* ——— Elevation ——— */
+	--shadow-sm: 0 1px 2px rgb(15 23 42 / 6%);
+	--shadow-md: 0 4px 12px rgb(15 23 42 / 8%);
+	--shadow-lg: 0 12px 28px rgb(15 23 42 / 12%);
+
+	/* ——— Motion ——— */
+	--duration-fast: 120ms;
+	--duration-normal: 200ms;
+	--duration-slow: 320ms;
+	--easing-standard: cubic-bezier(0.2, 0, 0, 1);
+	--easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
+
+	/* ——— Z-index ——— */
+	--z-base: 0;
+	--z-dropdown: 100;
+	--z-sticky: 200;
+	--z-modal: 300;
+	--z-toast: 400;
+}
+
+/* Optional dark theme hook for later */
+@media (prefers-color-scheme: dark) {
+	:root {
+		/* Keep light as default for v1; dark tokens reserved:
+		--color-bg: var(--color-neutral-950);
+		--color-surface: var(--color-neutral-900);
+		--color-text: var(--color-neutral-50);
+		*/
+	}
+}

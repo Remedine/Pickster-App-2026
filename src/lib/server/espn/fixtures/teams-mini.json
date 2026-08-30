@@ -1,0 +1,50 @@
+{
+	"sports": [
+		{
+			"leagues": [
+				{
+					"teams": [
+						{
+							"team": {
+								"id": "21",
+								"abbreviation": "PHI",
+								"displayName": "Philadelphia Eagles",
+								"shortDisplayName": "Eagles",
+								"logos": [
+									{ "href": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png" }
+								]
+							}
+						},
+						{
+							"team": {
+								"id": "6",
+								"abbreviation": "DAL",
+								"displayName": "Dallas Cowboys",
+								"shortDisplayName": "Cowboys",
+								"logos": [
+									{ "href": "https://a.espncdn.com/i/teamlogos/nfl/500/dal.png" }
+								]
+							}
+						},
+						{
+							"team": {
+								"id": "12",
+								"abbreviation": "KC",
+								"displayName": "Kansas City Chiefs",
+								"shortDisplayName": "Chiefs"
+							}
+						},
+						{
+							"team": {
+								"id": "2",
+								"abbreviation": "BUF",
+								"displayName": "Buffalo Bills",
+								"shortDisplayName": "Bills"
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,214 @@
+/**
+ * BEM: pickem-page, pickem-form, pick-list, pick-card
+ */
+
+.pickem-page {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-5);
+	padding-bottom: var(--space-16);
+}
+
+.pickem-page__crumb {
+	margin: 0 0 var(--space-2);
+	font-size: var(--font-size-sm);
+}
+
+.pickem-page__title {
+	margin: 0 0 var(--space-2);
+}
+
+.pickem-page__meta {
+	margin: 0;
+	font-size: var(--font-size-sm);
+	color: var(--color-text-muted);
+}
+
+.pickem-page__banner {
+	margin: 0;
+	padding: var(--space-3) var(--space-4);
+	border-radius: var(--radius-md);
+	font-size: var(--font-size-sm);
+	background: var(--color-info-soft);
+	color: var(--color-info);
+}
+
+.pickem-page__banner--ok {
+	background: var(--color-success-soft);
+	color: var(--color-success-strong);
+}
+
+.pickem-page__banner--err {
+	background: var(--color-danger-soft);
+	color: var(--color-danger-strong);
+}
+
+.pickem-form {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
+}
+
+.pick-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: var(--space-3);
+	grid-template-columns: 1fr;
+}
+
+@media (min-width: 40rem) {
+	.pick-list {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+.pick-card {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+	padding: var(--space-4);
+	background: var(--color-surface);
+	border: 2px solid var(--color-border);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-sm);
+}
+
+.pick-card--locked {
+	background: var(--color-pick-locked-bg);
+}
+
+.pick-card--live {
+	border-color: var(--color-pick-open-border);
+}
+
+.pick-card--correct {
+	border-color: var(--color-pick-correct-border);
+	background: var(--color-pick-correct-bg);
+}
+
+.pick-card--wrong {
+	border-color: var(--color-pick-wrong-border);
+	background: var(--color-pick-wrong-bg);
+}
+
+.pick-card__meta {
+	display: flex;
+	justify-content: space-between;
+	gap: var(--space-2);
+	font-size: var(--font-size-xs);
+	color: var(--color-text-subtle);
+}
+
+.pick-card__status {
+	font-weight: var(--font-weight-semibold);
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.pick-card__matchup {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+}
+
+.pick-card__team {
+	display: grid;
+	grid-template-columns: auto 1fr auto;
+	align-items: center;
+	gap: var(--space-3);
+	min-height: var(--size-touch-min);
+	padding: var(--space-2) var(--space-3);
+	border: 2px solid var(--color-border);
+	border-radius: var(--radius-md);
+	background: var(--color-bg-elevated);
+	text-align: left;
+	cursor: pointer;
+	transition:
+		border-color var(--duration-fast) var(--easing-standard),
+		background-color var(--duration-fast) var(--easing-standard);
+}
+
+.pick-card__team:disabled {
+	cursor: default;
+	opacity: 0.95;
+}
+
+.pick-card__team:not(:disabled):hover {
+	border-color: var(--color-border-strong);
+	background: var(--color-surface-hover);
+}
+
+.pick-card__team--selected {
+	border-color: var(--color-primary);
+	background: var(--color-brand-50);
+	box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+.pick-card__team--winner {
+	/* winner highlight when final; selection ring still applies */
+}
+
+.pick-card__logo {
+	width: 40px;
+	height: 40px;
+	object-fit: contain;
+}
+
+.pick-card__abbr {
+	font-weight: var(--font-weight-semibold);
+	font-size: var(--font-size-lg);
+}
+
+.pick-card__score {
+	font-variant-numeric: tabular-nums;
+	font-weight: var(--font-weight-bold);
+	font-size: var(--font-size-xl);
+}
+
+.pick-card__name {
+	margin: 0;
+	font-size: var(--font-size-sm);
+	color: var(--color-text-muted);
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+	align-items: center;
+}
+
+.pick-card__result {
+	font-size: var(--font-size-xs);
+	font-weight: var(--font-weight-semibold);
+	color: var(--color-success);
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+}
+
+.pick-card__result--wrong {
+	color: var(--color-danger);
+}
+
+.pickem-form__bar {
+	position: sticky;
+	bottom: 0;
+	z-index: var(--z-sticky);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-3);
+	padding: var(--space-3) var(--space-4);
+	margin: 0 calc(-1 * var(--space-4));
+	background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+	border-top: 1px solid var(--color-border);
+	backdrop-filter: blur(8px);
+}
+
+.pickem-form__hint {
+	margin: 0;
+	font-size: var(--font-size-sm);
+	color: var(--color-text-muted);
+	flex: 1;
+	min-width: 12rem;
+}

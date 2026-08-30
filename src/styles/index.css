@@ -1,0 +1,16 @@
+/**
+ * Global stylesheet entry — import order matters.
+ * 1. tokens  2. base  3. shared BEM blocks
+ */
+
+@import './tokens.css';
+@import './base.css';
+@import './blocks/app-shell.css';
+@import './blocks/btn.css';
+@import './blocks/hero.css';
+@import './blocks/schedule.css';
+@import './blocks/admin.css';
+@import './blocks/auth.css';
+@import './blocks/pools.css';
+@import './blocks/pickem.css';
+@import './blocks/standings.css';
