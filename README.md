@@ -11,10 +11,10 @@ Private NFL pick-pool PWA built with **SvelteKit + Svelte 5** and **PocketBase**
 
 ### Seed accounts (memory mode)
 
-| Email | Password | Role |
-|-------|----------|------|
+| Email                  | Password   | Role       |
+| ---------------------- | ---------- | ---------- |
 | `admin@pickster.local` | `admin123` | Site admin |
-| `demo@pickster.local` | `demo123` | Member |
+| `demo@pickster.local`  | `demo123`  | Member     |
 
 Flow: register/login → **Request a pool** → admin **Approve** on `/admin` → share **invite code** → **Join** → **Make picks** (`/pools/[id]/week/[n]`).
 
@@ -24,6 +24,13 @@ Flow: register/login → **Request a pool** → admin **Approve** on `/admin` �
 - Locks **per game at kickoff** (and when live/final)
 - Server rejects edits to locked games
 - Correct/wrong shown after finals (sync ESPN on `/schedule` first)
+
+### Six Picks
+
+- `/pools/[id]/six` — one team in each RulePack bucket (good / medium / bad × AFC / NFC)
+- Persists as `pool.sixPicks` (`{ userId, teamIds }` in slot order)
+- Locks when `pool.sixPicksDeadline` is set and that time is reached (pool admin can set it on the same page)
+- Buckets come from **prior-year games already in the ESPN memory cache** (`seasonYear - 1`). There is no separate standings table in the repo. Sync that prior season (regular + postseason) on `/schedule` so playoff teams land in **good**. Until those games are cached, each slot lists every team in that conference.
 
 ### Standings
 
@@ -53,13 +60,13 @@ Auth: `ADMIN_SECRET` (or `ESPN_SYNC_SECRET`); open in local DEV if unset.
 
 ## CSS conventions
 
-| Rule | Detail |
-|------|--------|
-| **BEM** | `.block`, `.block__element`, `.block--modifier` |
-| **Tokens** | Semantic CSS variables in `src/styles/tokens.css` |
-| **Base** | Element resets / typography in `src/styles/base.css` |
-| **Blocks** | Shared BEM components in `src/styles/blocks/` |
-| **Entry** | `src/styles/index.css` → imported from root layout |
+| Rule       | Detail                                               |
+| ---------- | ---------------------------------------------------- |
+| **BEM**    | `.block`, `.block__element`, `.block--modifier`      |
+| **Tokens** | Semantic CSS variables in `src/styles/tokens.css`    |
+| **Base**   | Element resets / typography in `src/styles/base.css` |
+| **Blocks** | Shared BEM components in `src/styles/blocks/`        |
+| **Entry**  | `src/styles/index.css` → imported from root layout   |
 
 Prefer tokens (`var(--color-primary)`, `var(--space-4)`) over hard-coded values. Component-specific styles may live in a Svelte `<style>` block but still use BEM + tokens.
 
@@ -67,19 +74,19 @@ Examples:
 
 ```html
 <article class="pick-card pick-card--locked">
-  <button type="button" class="pick-card__team pick-card__team--selected">…</button>
+	<button type="button" class="pick-card__team pick-card__team--selected">…</button>
 </article>
 ```
 
 ```css
 .pick-card {
-  padding: var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+	padding: var(--space-4);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-lg);
 }
 
 .pick-card--locked {
-  background-color: var(--color-pick-locked-bg);
+	background-color: var(--color-pick-locked-bg);
 }
 ```
 
@@ -114,9 +121,9 @@ curl -X POST http://localhost:5173/api/espn/sync \
 
 By default a season sync pulls **preseason + regular + postseason** (needed for Six Picks playoff points). Opt out with `"includePreseason": false` / `"includePostseason": false`.
 
-- `GET /api/schedule` — full snapshot  
-- `GET /api/schedule?week=1&seasonType=2` — one week (`seasonType`: 1=pre, 2=reg, 3=post)  
-- `POST /api/espn/sync` — full season (pre/reg/post) or `{ "mode": "current" }`  
+- `GET /api/schedule` — full snapshot
+- `GET /api/schedule?week=1&seasonType=2` — one week (`seasonType`: 1=pre, 2=reg, 3=post)
+- `POST /api/espn/sync` — full season (pre/reg/post) or `{ "mode": "current" }`
 - Auth: `Authorization: Bearer $ESPN_SYNC_SECRET` (optional in local `DEV` if secret unset)
 
 Unit tests use recorded fixtures (no live ESPN in CI):

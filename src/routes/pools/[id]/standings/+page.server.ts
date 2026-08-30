@@ -1,4 +1,5 @@
 import { error, redirect } from '@sveltejs/kit';
+import { nflTeamById } from '$lib/domain/nfl-teams';
 import { db } from '$lib/server/db';
 import { recalculatePoolScores } from '$lib/server/scoring/recalculate';
 import type { PageServerLoad } from './$types';
@@ -71,6 +72,16 @@ export const load: PageServerLoad = async ({ locals, params, url }) => {
 		(a, b) => a.seasonType - b.seasonType || a.week - b.week
 	);
 
+	const sixCards = scored.sixPicks.map((sel) => ({
+		userId: sel.userId,
+		displayName: nameByUser.get(sel.userId) ?? sel.userId,
+		isYou: sel.userId === locals.user!.id,
+		teams: sel.teamIds.map((id) => {
+			const info = nflTeamById(id);
+			return { id, abbr: info?.abbr ?? id };
+		})
+	}));
+
 	return {
 		pool: {
 			id: scored.id,
@@ -83,6 +94,8 @@ export const load: PageServerLoad = async ({ locals, params, url }) => {
 		tab,
 		rows: sorted,
 		weekWinList,
+		sixCards,
+		sixPicksHref: `/pools/${scored.id}/six`,
 		summary,
 		viewerId: locals.user.id
 	};
@@ -101,9 +114,7 @@ function sortForTab<
 	const copy = [...rows];
 	switch (tab) {
 		case 'pickem':
-			return copy.sort(
-				(a, b) => b.pickemTotal - a.pickemTotal || a.userId.localeCompare(b.userId)
-			);
+			return copy.sort((a, b) => b.pickemTotal - a.pickemTotal || a.userId.localeCompare(b.userId));
 		case 'sixPicks':
 			return copy.sort(
 				(a, b) => b.sixPicksTotal - a.sixPicksTotal || a.userId.localeCompare(b.userId)

@@ -55,6 +55,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		members,
 		myRole: me?.role ?? null,
 		pickemHref: `/pools/${pool.id}/week/${week.week}?seasonType=${week.seasonType}`,
+		sixPicksHref: `/pools/${pool.id}/six`,
 		standingsHref: `/pools/${pool.id}/standings`
 	};
 };

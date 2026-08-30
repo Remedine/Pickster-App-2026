@@ -68,7 +68,9 @@
 		<p class="standings-page__hint">Season pick’em points (higher is better).</p>
 	{:else if data.tab === 'sixPicks'}
 		<p class="standings-page__hint">
-			Six Picks totals from selected teams. Set Six Picks (coming next) or scores stay at 0.
+			Six Picks totals from selected teams.
+			<a href={data.sixPicksHref}>Set your Six Picks</a>. Scores stay at 0 until those teams play
+			(sync the schedule).
 		</p>
 	{:else}
 		<p class="standings-page__hint">
@@ -154,8 +156,25 @@
 		</section>
 	{/if}
 
+	{#if data.tab === 'sixPicks' && data.sixCards.length > 0}
+		<section class="standings-page__section">
+			<h2 class="standings-page__section-title">Selected teams</h2>
+			<ul class="week-win-list">
+				{#each data.sixCards as card (card.userId)}
+					<li class="week-win-list__item">
+						<span class="week-win-list__week">
+							{card.displayName}{card.isYou ? ' (you)' : ''}
+						</span>
+						<span class="week-win-list__winners">{card.teams.map((t) => t.abbr).join(' · ')}</span>
+					</li>
+				{/each}
+			</ul>
+		</section>
+	{/if}
+
 	<div class="standings-page__actions">
 		<a class="btn btn--primary" href={`/pools/${data.pool.id}`}>Pool home</a>
 		<a class="btn btn--secondary" href={`/pools/${data.pool.id}/week/1?seasonType=2`}>Pick’em</a>
+		<a class="btn btn--secondary" href={data.sixPicksHref}>Six Picks</a>
 	</div>
 </section>
