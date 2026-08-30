@@ -181,7 +181,8 @@
 		<form method="POST" action="?/deadline" class="six-picks__deadline">
 			<h2 class="six-picks__section-title">Deadline</h2>
 			<p class="six-picks__hint">
-				Optional. After this time members cannot change Six Picks. Leave blank to clear (stay open).
+				Optional. After this time members cannot change Six Picks. Use Lock now or Clear deadline —
+				you do not have to edit the date field.
 			</p>
 			<div class="six-picks__deadline-row">
 				<label class="six-picks__deadline-label" for="six-deadline">Lock at</label>
@@ -193,7 +194,10 @@
 					value={toDatetimeLocalValue(data.pool.sixPicksDeadline)}
 				/>
 				<button class="btn btn--secondary" type="submit">Save deadline</button>
-				<button class="btn btn--secondary" type="submit" formaction="?/lockNow"> Lock now </button>
+				<button class="btn btn--secondary" type="submit" formaction="?/lockNow">Lock now</button>
+				<button class="btn btn--ghost" type="submit" formaction="?/clearDeadline">
+					Clear deadline
+				</button>
 			</div>
 		</form>
 	{/if}

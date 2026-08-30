@@ -185,5 +185,21 @@ export const actions: Actions = {
 
 		await db.savePool({ ...pool, sixPicksDeadline: new Date().toISOString() });
 		return { deadlineSaved: true };
+	},
+
+	clearDeadline: async ({ locals, params }) => {
+		if (!locals.user) redirect(303, '/login');
+
+		const pool = await db.getPool(params.id);
+		if (!pool) return fail(404, { error: 'Pool not found' });
+
+		const members = await db.listMembers(pool.id);
+		const me = members.find((m) => m.userId === locals.user!.id);
+		if (me?.role !== 'admin' && !locals.user.siteAdmin) {
+			return fail(403, { error: 'Only a pool admin can set the deadline' });
+		}
+
+		await db.savePool({ ...pool, sixPicksDeadline: null });
+		return { deadlineSaved: true };
 	}
 };
